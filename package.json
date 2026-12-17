@@ -1,0 +1,29 @@
+{
+  "name": "rewind-night-shift",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "lint": "eslint src test",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc",
+    "inspect": "node --experimental-strip-types src/inspect.ts"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.4.2",
+    "@future-agi/omega-sdk": "1.4.2",
+    "@future-agi/omega-memory": "1.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "6.0.3",
+    "eslint": "10.17.0",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}
