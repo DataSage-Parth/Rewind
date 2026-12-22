@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mission Control · REWIND</title>
+<style>
+*{box-sizing:border-box}body{color:#f9f6ee;background:linear-gradient(130deg,#0b1933,#132649);min-height:100vh;font:16px/1.55 'Segoe UI',sans-serif;margin:0}main{width:min(92%,940px);margin:auto;padding:5vh 0}
+nav{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff34;padding-bottom:20px}b,small,code,time{font:13px/1.6 Consolas,monospace;color:#8be7ea;overflow-wrap:anywhere}b{font-weight:bold;letter-spacing:2px;color:#ffcb87}h1{font:normal clamp(36px,6vw,68px) Georgia,serif;letter-spacing:-.04em;margin-bottom:0}h2{font:26px Georgia,serif}section{border:1px solid #ffffff30;border-radius:14px;background:#07122852;margin:24px 0;padding:20px}strong{color:#ffcb87}p{overflow-wrap:anywhere}summary{cursor:pointer;padding:10px 0;border-bottom:1px solid #ffffff26}time{display:inline-block;width:110px}code{color:#d2c1ff}details p{color:#ffdfab}
+</style></head>
+<body><main><nav><b>◀◀ REWIND</b><small id="link">Connecting…</small></nav>
+<h1>Mission Control</h1><p><code id="id"></code> &nbsp; / &nbsp; <strong id="state">Loading</strong></p>
+<section><small>LAST DURABLE CHECKPOINT</small><p id="done">Awaiting records</p>Next &nbsp; <code id="next"></code></section>
+<h2>Agent activity</h2><div id="feed"></div>
+<p>Local read-only view · Times in IST · Most recent event first</p></main>
+<script>
+const el=id=>document.getElementById(id)
+const stream=new EventSource('/events')
+let last=''
+stream.onerror=()=>{el('link').textContent='Offline · stale view'}
+stream.onmessage=msg=>{
+  el('link').textContent='Connected · '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata'})
+  if(last===msg.data)return
+  last=msg.data
+  const d=JSON.parse(last)
+  el('id').textContent=d.id
+  el('state').textContent=d.state
+  el('done').textContent=d.completed.join(' → ')||'No checkpoint yet'
+  el('next').textContent=d.next.join(', ')||'No scheduled step'
+  el('feed').textContent=d.events.length?'':'No recorded events'
+  for(const e of d.events.reverse()){
+    const det=document.createElement('details'),sum=document.createElement('summary'),time=document.createElement('time'),p=document.createElement('p')
+    time.textContent=new Date(e.utc).toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata'})
+    sum.append(time,[e.agent,e.step,e.event].filter(Boolean).join(' · '))
+    p.textContent=[e.decision,e.task].filter(Boolean).join(' / ')||'No task details'
+    det.append(sum,p);el('feed').append(det)
+  }
+}
+</script></body></html>

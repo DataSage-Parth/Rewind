@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-22T04:27:50.360Z",
+  "head": "b6b15463cedf2bd24ca4fc51e5a77815f3c1884d",
+  "project": "DataSage-Parth_Rewind",
+  "branch": {
+    "name": "main",
+    "isMain": true,
+    "commit": {
+      "sha": "b6b15463cedf2bd24ca4fc51e5a77815f3c1884d"
+    }
+  },
+  "analysis": {
+    "key": "0068b991-9543-4303-87e3-c31baae58c93",
+    "revision": "b6b15463cedf2bd24ca4fc51e5a77815f3c1884d"
+  },
+  "analysisId": "0068b991-9543-4303-87e3-c31baae58c93",
+  "status": "NONE",
+  "decision": "pending",
+  "scope": "REWIND main only"
+}
