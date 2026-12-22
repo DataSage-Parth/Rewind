@@ -16,13 +16,15 @@
   },
   "dependencies": {
     "@future-agi/omega-core": "1.4.2",
+    "@future-agi/omega-memory": "1.4.2",
     "@future-agi/omega-sdk": "1.4.2",
-    "@future-agi/omega-memory": "1.4.2"
+    "quickjs-emscripten": "0.32.0",
+    "zod": "4.1.12"
   },
   "devDependencies": {
     "@types/node": "24.19.5",
-    "typescript": "6.0.3",
     "eslint": "10.17.0",
+    "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
     "vitest": "5.1.2"
   }
