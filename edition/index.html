@@ -91,10 +91,10 @@ input{padding:7px 10px;background:transparent;border:1px solid #afad9f;border-ra
 footer{padding:26px 0 40px;font-size:13px;flex-wrap:wrap}
 section,article{scroll-margin:20px}
 @media(max-width:1000px){.wrap{width:91%}.dawn{width:62%;opacity:.8}header:before{background:linear-gradient(90deg,#0a1933 40%,transparent 92%)}.strip{gap:14px}.welcome{max-width:56%}.console{padding:21px}#result{gap:8%}.calendar{gap:10px}.calendar span:before,.calendar span:after{content:'–';margin:0 2px}}
-@media(max-width:850px){article{display:block}.intro,.console{width:100%}.intro{padding-bottom:25px}.columns{grid-template-columns:1fr}h2 br{display:none}h2 br:after{content:' '}.strip a:first-of-type{margin-left:0}.strip{justify-content:space-between}.dawn{width:72%;height:95%;opacity:.68}.calendar{gap:22px}h1{max-width:520px}}
+@media(max-width:850px){article{display:block}.intro,.console{width:100%}.intro{padding-bottom:25px}.columns{grid-template-columns:1fr}h2 br{display:none}h2 br:after{content:' '}.strip a:first-of-type{margin-left:0}.strip{justify-content:space-between}.dawn{width:78%;height:84%;right:-12%;opacity:1}.calendar{gap:22px}h1{max-width:520px}}
 @media(max-width:620px){
 .wrap{width:90%}nav{height:54px;gap:10px}.brand{font-size:14px;letter-spacing:2px;gap:5px}.brand svg{width:20px}#date{font-size:11px}#print{font-size:11px;padding:5px 7px}
-.dawn{height:205px;width:100%;top:38px;right:-54px;opacity:.86}header:before{background:linear-gradient(0deg,#0a1933 38%,transparent 58%),linear-gradient(90deg,#0a1933 2%,transparent 95%)}
+.dawn{height:205px;width:100%;top:38px;right:-54px;opacity:1}header:before{background:linear-gradient(0deg,#0a1933 38%,transparent 58%),linear-gradient(90deg,#0a1933 2%,transparent 72%)}
 .flag{margin-top:25px;font-size:10px;letter-spacing:1px}h1{font-size:clamp(41px,10vw,57px);max-width:64%}.welcome{font-size:15px;max-width:100%;margin:14px 0 18px}.tools{gap:9px;padding-bottom:22px}.tools>*{width:100%;font-size:13px;text-align:center}.tools a{order:-1;background:#fff0d1;color:#0a1933}.tools #listen{background:none;color:#fff0d1;border-color:#ffffff60}.strip{gap:8px;font-size:11px;padding:13px 0}.strip span:nth-child(2){display:none}.strip a{font-size:12px}.strip #duration{margin-left:auto}.strip .label{width:60%;font-size:10px}
 article{padding:26px 0}h2{font-size:40px}.calendar{gap:10px}.console{padding:17px}.code{font-size:12px}#result{gap:6%}#result strong{font-size:23px}#result small{font-size:10px}#status{padding:4px 7px;font-size:11px}.ctop,.hash{font-size:10px}h3{font-size:31px}.columns section{padding:25px 0}footer{font-size:12px}.primary{width:100%}
 }
@@ -141,7 +141,7 @@ article{padding:26px 0}h2{font-size:40px}.calendar{gap:10px}.console{padding:17p
 <div class="intro">
 <div class="kicker">01 &nbsp; The Time Machine</div>
 <h2 id="headline">Next Monday was <br>called <em>“Today.”</em></h2>
-<p id="lead">A calendar that compares weekdays alone can move an appointment a week closer in a reader’s mind. We froze the clock on June 10 and checked the label for June 17.</p>
+<p id="lead">An appointment a week away looked due today. We froze the clock on Monday, June 10, and checked how the calendar labeled June 17.</p>
 <div class="calendar" aria-label="One week between two Mondays">
 <div><small>Clock · Mon</small><strong>10 <em>Jun</em></strong></div>
 <span>+7 days</span>
@@ -152,7 +152,7 @@ article{padding:26px 0}h2{font-size:40px}.calendar{gap:10px}.console{padding:17p
 <section class="console" aria-label="Recorded test results">
 <div class="ctop"><b>Recorded output</b><span id="trial"></span></div>
 <div class="tabs" role="group" aria-label="Select version"><button data-rev="0">Buggy</button><button data-rev="1">Fixed</button><button data-rev="2">Current</button></div>
-<div class="code"><div>const appointment = <span>June 17, 2024</span></div><mark id="assertion"></mark></div>
+<div class="code"><div>const appointment = <span>new Date('2024-06-17T12:00:00Z')</span></div><mark id="assertion"></mark></div>
 <div id="result" aria-live="polite"><div><small>Expected</small><strong>Monday</strong></div><div><small>Observed</small><strong id="actual"></strong></div><b id="status"></b></div>
 <div class="hash"><span>Same test · SHA-256</span><button id="identity"></button></div>
 <details><summary>Inspect source and all three trials</summary><pre id="detail"></pre></details>

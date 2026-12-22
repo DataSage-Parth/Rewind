@@ -14,6 +14,8 @@
     "generate": "node src/create.ts",
     "proof": "node src/proof.ts",
     "export": "node src/export.ts",
+    "status": "node src/status.ts",
+    "test:ui": "node src/browser.ts",
     "crash": "node src/drill.ts",
     "demo": "node src/shift.ts",
     "resume": "node src/shift.ts",
@@ -32,6 +34,7 @@
   "devDependencies": {
     "@types/node": "24.19.5",
     "eslint": "10.17.0",
+    "playwright-core": "1.66.1",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
     "vitest": "5.1.2"
