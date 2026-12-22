@@ -1,0 +1,11 @@
+[provider_profiles.llamacpp]
+base_url = "http://127.0.0.1:9931/v1"
+authentication = { primary = { source = "none" } }
+
+[model_profiles.offline]
+provider_profile = "llamacpp"
+base_model = "qwen3"
+
+[roles]
+build = "offline"
+utility = "offline"

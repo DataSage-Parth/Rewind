@@ -10,7 +10,10 @@
   "scripts": {
     "lint": "eslint src test",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --dir test",
+    "proof": "node src/proof.ts",
+    "resume": "node src/proof.ts",
+    "reproduce": "node src/replay.ts",
     "build": "tsc",
     "inspect": "node --experimental-strip-types src/inspect.ts"
   },
