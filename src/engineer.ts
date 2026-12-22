@@ -29,7 +29,7 @@ export async function generate(dir:string):Promise<Generation> {
   const r=await new CommandSubagentRunner().run({task,stdin:'',profile,trace,parent:{agentId:'engineer'},
     sandbox:new LocalSandbox({mode:'local',root:workspace,inheritEnv:false})})
   if(r.status!=='succeeded'||r.exitCode!==0)throw Error('Tirion '+r.status+' (exit '+r.exitCode+')')
-  const session=z.object({session_id:z.string().regex(/^sess_[a-z0-9]+$/)}).parse(JSON.parse(r.stdout)).session_id
+  const session=z.object({session_id:z.string().regex(/^sess_[a-z0-9]+$/),outcome:z.object({status:z.literal('completed')})}).parse(JSON.parse(r.stdout)).session_id
   if(readdirSync(workspace).filter(f=>f!=='.git').join()!==filename)throw Error('Unexpected change')
   const test=plain(join(workspace,filename)).replaceAll('\r\n','\n')
   checkTest(test)

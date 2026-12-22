@@ -66,13 +66,15 @@ async function main(){
   capacity(dir)
   if(!existsSync(metaFile))save(metaFile,{id,key,started:now(),node:process.version,omega:'1.4.2',revision:git('.','rev-parse','HEAD').trim(),live})
   const meta=read<{id:string,key:string,started:string}>(metaFile)
-  if(meta.key!==key||meta.id!==id)throw Error('Input change. Choose a new run ID.')
+  if(meta.id!==id)throw Error('Unexpected run ID')
   if(existsSync(file('receipt.json'))){
     const receipt=plain(file('receipt.json'))
     if(hash(receipt)!==plain(file('receipt.sha256')))throw Error('Corrupt receipt')
+    if(JSON.parse(receipt).id!==id)throw Error('Receipt belongs to another run')
     console.log('Already complete',id)
     return
   }
+  if(meta.key!==key)throw Error('Input change. Choose a new run ID.')
   const tools=new ToolRegistry()
   const nodes=stages.map((name,index)=>{
     const previous=stages[index-1]
@@ -108,9 +110,18 @@ async function main(){
   ]:[]
   const graph=defineWorkflow({id:'calendar',name:'Controlled calendar',steps:[inputStep(),...nodes,...modelSteps,outputStep('out',{inputFrom:live?'nodes.editorial.content':'nodes.reporter.content'})]}).workflow
   const runner=new AgentWorkflowRunner({runtime:new OmegaRuntime({tools,providers}),agents:live?agents:[],onEvent(e){
-    if(e.kind==='workflow.checkpointed'&&e.checkpoint&&e.checkpoint.phase!=='failed')save(cp,e.checkpoint)
+    if(e.kind==='workflow.checkpointed'&&e.checkpoint&&e.checkpoint.phase!=='failed'){
+      save(cp,e.checkpoint)
+      const latest=e.checkpoint.completedNodeIds.at(-1)
+      if(live&&e.checkpoint.phase==='after_superstep'&&(latest==='analysis'||latest==='editorial')){
+        event({event:'model response',step:latest,agent:latest==='analysis'?'Coverage analyst':'Morning editor',next:e.checkpoint.nextNodeIds[0]||'human'})
+      }
+    }
   }})
   const prior=existsSync(cp)?read<AgentWorkflowCheckpoint>(cp):undefined
+  for(const stage of stages){
+    if(prior?.completedNodeIds.includes(stage))data(stage)
+  }
   if(prior)event({event:'resume',completed:prior.completedNodeIds,next:prior.nextNodeIds})
   if(prior?.phase!=='finished'){
     const r=prior?await runner.resume(graph,{input:{}},{checkpoint:prior}):await runner.run(graph,{input:{}})

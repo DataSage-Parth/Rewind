@@ -19,7 +19,13 @@ const receipt=z.object({
 
 export function verified(input:unknown){
   const d=receipt.parse(input)
-  if(d.generation.digest!==hash(d.generation.test)||hash(d.patch)!==d.patchHash||
+  const patchLines=d.generation.test.trimEnd().split('\n')
+  const expectedPatch=['--- /dev/null','+++ b/test/test_next_monday.js','@@ -0,0 +1,'+patchLines.length+' @@',...patchLines.map(l=>'+'+l),''].join('\n')
+  const steps=d.events.filter(e=>e.event==='completed')
+  if(d.generation.digest!=='5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508'||
+     d.patch!==expectedPatch||d.events.some(e=>e.id!==d.id||e.caseId!=='fixture-monday')||
+     steps.map(e=>e.step).join()!=='historian,coverage,engineer,parent,fixed,current,quality,reporter'||
+     d.generation.digest!==hash(d.generation.test)||hash(d.patch)!==d.patchHash||
      d.rows.some((r,i)=>r.rev!==revisions[i]||r.source!==specimen(r.rev)||hash(r.source)!==r.sourceHash||
       r.samples.some((s,j)=>s.digest!==d.generation.digest||s.trial!==j+1))||
      verdict(d.rows)!==d.decision||Date.parse(d.ended)<Date.parse(d.started)||
@@ -33,7 +39,7 @@ export function render(source:string,drill?:string) {
   const d=verified(JSON.parse(plain(source)))
   const drillData=drill?JSON.parse(plain(drill)):null
   if(drillData && (drillData.kind!=='controlled fault drill'||drillData.patchHash!==d.patchHash||
-    drillData.decision!==d.decision||new Set(drillData.completed).size!==8)) throw Error('Unrelated recovery result')
+    drillData.decision!==d.decision||drillData.completed.length!==8||new Set(drillData.completed).size!==8||drillData.shots.length!==3)) throw Error('Unrelated recovery result')
   const data={run:d,drill:drillData}
   const html=plain('web/index.html').replace('/*sheet*/',()=>plain('web/style.css'))
     .replace('/*payload*/',()=>embed(data)).replace('/*actions*/',()=>plain('web/ui.js'))

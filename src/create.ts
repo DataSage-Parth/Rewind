@@ -28,5 +28,8 @@ const flow=defineWorkflow({id:'fixture',name:'Controlled generation',steps:[
 try{
   const runner=new AgentWorkflowRunner({runtime:new OmegaRuntime({tools,providers:new ProviderRegistry()}),agents:[]})
   const r=await runner.run(flow,{input:{}})
-  if(r.status!=='succeeded')throw Error(String(r.steps.at(-1)?.error))
+  if(r.status!=='succeeded'){
+    log(dir,{id,caseId:'fixture-monday',event:'blocked',agent:'Test engineer',decision:'Inspect the generation intent before retry'})
+    throw Error(String(r.steps.at(-1)?.error))
+  }
 }finally{release()}

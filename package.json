@@ -11,6 +11,7 @@
     "lint": "eslint src test",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --dir test",
+    "review": "node src/review.ts",
     "generate": "node src/create.ts",
     "proof": "node src/proof.ts",
     "export": "node src/export.ts",
