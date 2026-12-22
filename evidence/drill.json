@@ -1,0 +1,65 @@
+{
+  "id": "drill-1797913145322",
+  "kind": "controlled fault drill",
+  "baseline": "drill-1797913145322-clean",
+  "shots": [
+    {
+      "point": "before-engineer",
+      "pid": 12804,
+      "killedAt": "2026-12-22T04:19:17.393Z",
+      "launchMs": 5613,
+      "completed": [
+        "input",
+        "historian",
+        "coverage"
+      ],
+      "next": [
+        "engineer"
+      ]
+    },
+    {
+      "point": "after-engineer",
+      "pid": 16968,
+      "killedAt": "2026-12-22T04:19:22.972Z",
+      "launchMs": 5576,
+      "completed": [
+        "input",
+        "historian",
+        "coverage"
+      ],
+      "next": [
+        "engineer"
+      ]
+    },
+    {
+      "point": "parent-1",
+      "pid": 1380,
+      "killedAt": "2026-12-22T04:19:28.151Z",
+      "launchMs": 5179,
+      "completed": [
+        "input",
+        "historian",
+        "coverage",
+        "engineer"
+      ],
+      "next": [
+        "parent"
+      ]
+    }
+  ],
+  "recoveryMs": 5410,
+  "savedTrial": "2a527428e01f0c1772bdd9e8de1f7e48f91ec29ab790627d231b1277cc633f63",
+  "completed": [
+    "a9b2cd3faffa7bcd2a8bb2e4293a4a33463c3d42c6e32a602ac014c27bfd50b2",
+    "7e688a727553402a6e14fce31395a7ab8464df7271e7f9797c5eda770b7d8f71",
+    "d700436123adbea44599bc22def1b1fa729cac0f0ecccb0ad4659f7aabec3d45",
+    "2c09cae0285e3e5ce3cc7afff01a4deba9d7dd5a8c56d998c26f02729fda11bc",
+    "b8f212c51d25f6dad8fa0e18b1d7e72a980c2851de5f624b612d456c73e597f8",
+    "718c1f274d15daa8bdfa70f356b63facee26b73635976196b1a4345ac63ec02a",
+    "f7c607cdf891a9e08f049387a63c5c6e092c3291e0f3d89f5a73f98a269d24e8",
+    "e6d52d667456f71bacf1ccc122a16696037d9616b205e00c3d3ee2f117b519eb"
+  ],
+  "patchHash": "36205a09969b225fc5a8887a6ac409876882957043e8e9f1ecaa854a136e6315",
+  "decision": "verified fixture",
+  "ended": "2026-12-22T04:19:33.565Z"
+}

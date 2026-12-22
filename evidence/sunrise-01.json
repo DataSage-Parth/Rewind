@@ -1,0 +1,358 @@
+{
+  "id": "sunrise-01",
+  "key": "379f0f5a699500dac7d5e7d7f40f7a10acee40a789583c889ad814a2ad171bee",
+  "started": "2026-12-22T04:17:57.168Z",
+  "node": "v26.13.0",
+  "omega": "1.4.2",
+  "revision": "54fe4d41e256318ce3fdb42905c5154c5325fb69",
+  "live": true,
+  "ended": "2026-12-22T04:18:09.928Z",
+  "kind": "controlled fixture",
+  "generation": {
+    "test": "import { strictEqual } from 'node:assert'\nimport dateFormat from '../lib/dateformat.js'\n\nit('labels the appointment one week from today as Monday', () => {\n  const RealDate = Date\n  try {\n    globalThis.Date = class extends RealDate {\n      constructor(...args) {\n        super(...(args.length ? args : ['2024-06-10T12:00:00Z']))\n      }\n      static now() { return RealDate.parse('2024-06-10T12:00:00Z') }\n    }\n    const appointment = new Date('2024-06-17T12:00:00Z')\n    strictEqual(dateFormat(appointment, 'UTC:DDDD'), 'Monday')\n  } finally {\n    globalThis.Date = RealDate\n  }\n})\n",
+    "digest": "5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508",
+    "session": "sess_3671f20b632affe1",
+    "started": "2026-12-22T04:15:06.953Z",
+    "ended": "2026-12-22T04:15:44.859Z",
+    "worker": "subagent_95262ec6-0d2b-43a1-9150-d206562d7c5d",
+    "events": [
+      "agent.task.delegated",
+      "subagent.started",
+      "subagent.finished",
+      "agent.task.completed",
+      "agent.commitment.updated"
+    ],
+    "taskHash": "aa757413656d33dc4136c279537a75b090c99418460295187830fba45acc6ac9",
+    "provider": "interactive Codex"
+  },
+  "patch": "--- /dev/null\n+++ b/test/test_next_monday.js\n@@ -0,0 +1,18 @@\n+import { strictEqual } from 'node:assert'\n+import dateFormat from '../lib/dateformat.js'\n+\n+it('labels the appointment one week from today as Monday', () => {\n+  const RealDate = Date\n+  try {\n+    globalThis.Date = class extends RealDate {\n+      constructor(...args) {\n+        super(...(args.length ? args : ['2024-06-10T12:00:00Z']))\n+      }\n+      static now() { return RealDate.parse('2024-06-10T12:00:00Z') }\n+    }\n+    const appointment = new Date('2024-06-17T12:00:00Z')\n+    strictEqual(dateFormat(appointment, 'UTC:DDDD'), 'Monday')\n+  } finally {\n+    globalThis.Date = RealDate\n+  }\n+})\n",
+  "patchHash": "36205a09969b225fc5a8887a6ac409876882957043e8e9f1ecaa854a136e6315",
+  "rows": [
+    {
+      "rev": "parent",
+      "source": "const weekday=(d) => ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getUTCDay()];\nfunction dateFormat(d){const now=new Date(); return d.getUTCDay()===now.getUTCDay()?'Today':weekday(d)}\n",
+      "sourceHash": "f65187aaec785801474cd1a1811e3b97415a64ef8a516b75d563dfdde2693419",
+      "samples": [
+        {
+          "trial": 1,
+          "observed": "Today",
+          "outcome": "[\"Today\",\"Monday\"]",
+          "ms": 5,
+          "digest": "5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508"
+        },
+        {
+          "trial": 2,
+          "observed": "Today",
+          "outcome": "[\"Today\",\"Monday\"]",
+          "ms": 1,
+          "digest": "5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508"
+        },
+        {
+          "trial": 3,
+          "observed": "Today",
+          "outcome": "[\"Today\",\"Monday\"]",
+          "ms": 1,
+          "digest": "5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508"
+        }
+      ]
+    },
+    {
+      "rev": "fixed",
+      "source": "const weekday=(d) => ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getUTCDay()];\nfunction dateFormat(d){const now=new Date(); return d.toISOString().slice(0,10)===now.toISOString().slice(0,10)?'Today':weekday(d)}\n",
+      "sourceHash": "d564f4a3ac76a17578127cad855c4dc4454d539dd7e10c23bf2d81e5a69e1bf8",
+      "samples": [
+        {
+          "trial": 1,
+          "observed": "Monday",
+          "outcome": "pass",
+          "ms": 1,
+          "digest": "5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508"
+        },
+        {
+          "trial": 2,
+          "observed": "Monday",
+          "outcome": "pass",
+          "ms": 1,
+          "digest": "5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508"
+        },
+        {
+          "trial": 3,
+          "observed": "Monday",
+          "outcome": "pass",
+          "ms": 3,
+          "digest": "5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508"
+        }
+      ]
+    },
+    {
+      "rev": "current",
+      "source": "const weekday=(d) => ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getUTCDay()];\nfunction dateFormat(d){return d.toDateString()===new Date().toDateString()?'Today':weekday(d)}\n",
+      "sourceHash": "6b19d75e394bf499dda8693d1c9b819b6d113e9dca8f6a3bcfb4f4e9e3eadc2f",
+      "samples": [
+        {
+          "trial": 1,
+          "observed": "Monday",
+          "outcome": "pass",
+          "ms": 1,
+          "digest": "5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508"
+        },
+        {
+          "trial": 2,
+          "observed": "Monday",
+          "outcome": "pass",
+          "ms": 1,
+          "digest": "5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508"
+        },
+        {
+          "trial": 3,
+          "observed": "Monday",
+          "outcome": "pass",
+          "ms": 1,
+          "digest": "5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508"
+        }
+      ]
+    }
+  ],
+  "decision": "verified fixture",
+  "coverage": {
+    "adjacent": [
+      true,
+      true,
+      true
+    ],
+    "decision": "Reject the two-day check. It passes on the buggy version."
+  },
+  "quality": {
+    "scope": "fixture only",
+    "gate": "unavailable",
+    "decision": "verified fixture"
+  },
+  "events": [
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "historian",
+      "agent": "historian",
+      "task": "513db4ef74877aa0df36f5f51326916bd6c8e2d55d2eab41e339b2b21835c7f9",
+      "attempt": "25cda95b-9263-4483-bb3b-1fc4f07eb87d",
+      "input": "379f0f5a699500dac7d5e7d7f40f7a10acee40a789583c889ad814a2ad171bee",
+      "next": "coverage",
+      "event": "started",
+      "utc": "2026-12-22T04:17:57.301Z"
+    },
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "historian",
+      "agent": "historian",
+      "task": "513db4ef74877aa0df36f5f51326916bd6c8e2d55d2eab41e339b2b21835c7f9",
+      "attempt": "25cda95b-9263-4483-bb3b-1fc4f07eb87d",
+      "input": "379f0f5a699500dac7d5e7d7f40f7a10acee40a789583c889ad814a2ad171bee",
+      "next": "coverage",
+      "event": "completed",
+      "digest": "0a3ac374fb88be00805eb99a796c82a6f5d84c28d3f107693cf751df35c73c3b",
+      "decision": "Same weekday, different date",
+      "utc": "2026-12-22T04:17:57.306Z"
+    },
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "coverage",
+      "agent": "coverage",
+      "task": "85f09c016acc715fd0c3fda1367d1bf5d630ea8966119cba7108eff6bc089a66",
+      "attempt": "9db75a1a-f02d-406e-b591-4a3ddf21526d",
+      "input": "historian",
+      "next": "engineer",
+      "event": "started",
+      "utc": "2026-12-22T04:17:57.324Z"
+    },
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "coverage",
+      "agent": "coverage",
+      "task": "85f09c016acc715fd0c3fda1367d1bf5d630ea8966119cba7108eff6bc089a66",
+      "attempt": "9db75a1a-f02d-406e-b591-4a3ddf21526d",
+      "input": "historian",
+      "next": "engineer",
+      "event": "completed",
+      "digest": "392472999387a7e9a9671568404ba33133107ebb36f9e46e4a05e7f7e2631faa",
+      "decision": "Reject the two-day check. It passes on the buggy version.",
+      "utc": "2026-12-22T04:17:57.365Z"
+    },
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "engineer",
+      "agent": "engineer",
+      "task": "5079f5dd52c11ca24955abc5a7a6a2d8e3a738a2889c80748757de13f6a01341",
+      "attempt": "d1e7b5ab-01fb-45e4-b368-2c436a15caef",
+      "input": "coverage",
+      "next": "parent",
+      "event": "started",
+      "utc": "2026-12-22T04:17:57.385Z"
+    },
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "engineer",
+      "agent": "engineer",
+      "task": "5079f5dd52c11ca24955abc5a7a6a2d8e3a738a2889c80748757de13f6a01341",
+      "attempt": "d1e7b5ab-01fb-45e4-b368-2c436a15caef",
+      "input": "coverage",
+      "next": "parent",
+      "event": "completed",
+      "digest": "0d67900e734f6a083fdab6e421642bf8977315749d29602f4137e8326e8132ea",
+      "decision": "Reuse the recorded Tirion test",
+      "utc": "2026-12-22T04:17:57.389Z"
+    },
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "parent",
+      "agent": "verifier",
+      "task": "f5931a639ab521b44cef9432e96539b92e78b3569460465164cfd0610761e106",
+      "attempt": "bfc78066-d85a-443b-981e-2a3f82c69b6a",
+      "input": "engineer",
+      "next": "fixed",
+      "event": "started",
+      "utc": "2026-12-22T04:17:57.407Z"
+    },
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "parent",
+      "agent": "verifier",
+      "task": "f5931a639ab521b44cef9432e96539b92e78b3569460465164cfd0610761e106",
+      "attempt": "bfc78066-d85a-443b-981e-2a3f82c69b6a",
+      "input": "engineer",
+      "next": "fixed",
+      "event": "completed",
+      "digest": "195c96675e84f1f2d3f00b890043f65cc9e2eab4912961a2afbb3d28a565681f",
+      "decision": "[\"Today\",\"Monday\"], [\"Today\",\"Monday\"], [\"Today\",\"Monday\"]",
+      "utc": "2026-12-22T04:17:57.428Z"
+    },
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "fixed",
+      "agent": "verifier",
+      "task": "60da44e955cc9b0aad482d4a253f8e09f9c64e6d83257c4829f72a8f96e03c6f",
+      "attempt": "effce3c8-aa45-4291-b9d5-3e3346ccfeb0",
+      "input": "parent",
+      "next": "current",
+      "event": "started",
+      "utc": "2026-12-22T04:17:57.448Z"
+    },
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "fixed",
+      "agent": "verifier",
+      "task": "60da44e955cc9b0aad482d4a253f8e09f9c64e6d83257c4829f72a8f96e03c6f",
+      "attempt": "effce3c8-aa45-4291-b9d5-3e3346ccfeb0",
+      "input": "parent",
+      "next": "current",
+      "event": "completed",
+      "digest": "b22aef8ad2cdc3063a99d92cf75a760c466d889bbb5e249b94906a6fbc5e79c0",
+      "decision": "pass, pass, pass",
+      "utc": "2026-12-22T04:17:57.467Z"
+    },
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "current",
+      "agent": "verifier",
+      "task": "3fd0b0a9cdac82e4d4a50a4b51c0207f2afa44559811c4997ac28895cd72ef7b",
+      "attempt": "021c583c-9de0-4c49-a68d-edf8f12aa7c1",
+      "input": "fixed",
+      "next": "quality",
+      "event": "started",
+      "utc": "2026-12-22T04:17:57.485Z"
+    },
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "current",
+      "agent": "verifier",
+      "task": "3fd0b0a9cdac82e4d4a50a4b51c0207f2afa44559811c4997ac28895cd72ef7b",
+      "attempt": "021c583c-9de0-4c49-a68d-edf8f12aa7c1",
+      "input": "fixed",
+      "next": "quality",
+      "event": "completed",
+      "digest": "c20be3109d7706fac89bb1bd0fff0ea03a83983a9554bb0fe8370ad5defcbf0a",
+      "decision": "pass, pass, pass",
+      "utc": "2026-12-22T04:17:57.501Z"
+    },
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "quality",
+      "agent": "quality",
+      "task": "3e8859033a2771205007f43ebb6a6632c489d8fd2986d0fb93e9e7f39b4eac65",
+      "attempt": "d1422343-10e4-40e8-a517-83635cd93fb8",
+      "input": "current",
+      "next": "reporter",
+      "event": "started",
+      "utc": "2026-12-22T04:17:57.517Z"
+    },
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "quality",
+      "agent": "quality",
+      "task": "3e8859033a2771205007f43ebb6a6632c489d8fd2986d0fb93e9e7f39b4eac65",
+      "attempt": "d1422343-10e4-40e8-a517-83635cd93fb8",
+      "input": "current",
+      "next": "reporter",
+      "event": "completed",
+      "digest": "b16c3fa22c5fb2c189b67f0b35733184b84390eba6815350f1d98dc44a17d76c",
+      "decision": "verified fixture",
+      "utc": "2026-12-22T04:17:57.522Z"
+    },
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "reporter",
+      "agent": "reporter",
+      "task": "31f2d15d5e66bae7d8cdc21ea26ef1f2bf2b5b319ec625b0cb3793a40d0156fc",
+      "attempt": "48f04c70-0761-4d9a-91e5-f826987defb8",
+      "input": "quality",
+      "next": "human",
+      "event": "started",
+      "utc": "2026-12-22T04:17:57.538Z"
+    },
+    {
+      "id": "sunrise-01",
+      "caseId": "fixture-monday",
+      "step": "reporter",
+      "agent": "reporter",
+      "task": "31f2d15d5e66bae7d8cdc21ea26ef1f2bf2b5b319ec625b0cb3793a40d0156fc",
+      "attempt": "48f04c70-0761-4d9a-91e5-f826987defb8",
+      "input": "quality",
+      "next": "human",
+      "event": "completed",
+      "digest": "994133d2c1b29887dc237e74e1fb72f6fc51e5bdddab75ade9b65dbb964454f7",
+      "decision": "verified fixture",
+      "utc": "2026-12-22T04:17:57.543Z"
+    }
+  ],
+  "completed": [
+    "input",
+    "historian",
+    "coverage",
+    "engineer",
+    "parent",
+    "fixed",
+    "current",
+    "quality",
+    "reporter",
+    "analysis",
+    "editorial",
+    "out"
+  ],
+  "notes": [
+    "The blind spot is that the parent version incorrectly assumes today is Monday, while the other versions correctly calculate +2 days as Tuesday and +7 days as Wednesday.",
+    "Parth should review the logic behind the date calculations and ensure proper handling of the date offsets."
+  ]
+}

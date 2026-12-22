@@ -1,0 +1,21 @@
+--- /dev/null
++++ b/test/test_next_monday.js
+@@ -0,0 +1,18 @@
++import { strictEqual } from 'node:assert'
++import dateFormat from '../lib/dateformat.js'
++
++it('labels the appointment one week from today as Monday', () => {
++  const RealDate = Date
++  try {
++    globalThis.Date = class extends RealDate {
++      constructor(...args) {
++        super(...(args.length ? args : ['2024-06-10T12:00:00Z']))
++      }
++      static now() { return RealDate.parse('2024-06-10T12:00:00Z') }
++    }
++    const appointment = new Date('2024-06-17T12:00:00Z')
++    strictEqual(dateFormat(appointment, 'UTC:DDDD'), 'Monday')
++  } finally {
++    globalThis.Date = RealDate
++  }
++})

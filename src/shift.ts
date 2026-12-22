@@ -77,7 +77,7 @@ async function main(){
   const nodes=stages.map((name,index)=>{
     const previous=stages[index-1]
     const agent=index>=3&&index<=5?'verifier':name
-    tools.register(tool({name,description:'Controlled calendar '+name,inputSchema:{},execute:async()=>{
+    tools.register(tool({name,description:'Controlled calendar '+name,annotations:{idempotent:true},inputSchema:{},execute:async()=>{
       if(previous)data(previous)
       const stamp={step:name,agent,task:tasks[index],attempt:randomUUID(),input:previous||key,next:stages[index+1]||'human'}
       const to=file(name+'.done')
@@ -103,7 +103,7 @@ async function main(){
   ]
   if(live)providers.register(new ChatCompletionsCompatibleProvider({id:'cpu',baseUrl:'http://127.0.0.1:9931/v1',model:'qwen3',totalTimeoutMs:120000}))
   const modelSteps=live?[
-    agentStep('analysis',agents[0]!,{input:'The {{nodes.reporter.content.decision}} shows that +2 days passes on all three versions but +7 days returns Today instead of Monday only on the parent. Why?'}),
+    agentStep('analysis',agents[0]!,{input:'Controlled fixture. The clock is Monday June 10. The appointment is Monday June 17. The {{nodes.reporter.content.decision}} returns Today on the parent and Monday on fixed and current. Explain why comparing weekdays alone is insufficient. Do not invent dates.'}),
     agentStep('editorial',agents[1]!,{input:'Analyst: {{nodes.analysis.content}}. No patch merged. What should Parth review?'})
   ]:[]
   const graph=defineWorkflow({id:'calendar',name:'Controlled calendar',steps:[inputStep(),...nodes,...modelSteps,outputStep('out',{inputFrom:live?'nodes.editorial.content':'nodes.reporter.content'})]}).workflow

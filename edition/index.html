@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>The Morning Edition · REWIND</title>
+<style>*{box-sizing:border-box}
+:root{--night:#0a1933;--ink:#162541;--paper:#faf7ef;--muted:#5d6270;--line:#d8d4c9;--rust:#a34325;--gold:#ffc576;--mono:ui-monospace,Consolas,monospace;--serif:Georgia,'Times New Roman',serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 'Segoe UI',Arial,sans-serif}
+.wrap{width:min(1140px,88%);margin:auto}
+header{position:relative;isolation:isolate;overflow:hidden;background:var(--night);color:#fff9ea}
+.dawn{position:absolute;right:0;bottom:0;width:66%;height:100%;z-index:-2}
+header:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a1933 0%,#0a1933 33%,transparent 71%)}
+nav,.brand,.tools,.strip,article,.ctop,.tabs,#result,.hash,footer,.calendar{display:flex;align-items:center}
+nav{height:68px;border-bottom:1px solid #ffffff36;gap:26px}
+.brand{gap:10px;font:bold 17px 'Segoe UI',sans-serif;letter-spacing:3px}
+#date{margin-left:auto;color:#f6e7d2;font-size:14px}
+button,a,input,summary{font:inherit;color:inherit}
+button,a,summary{cursor:pointer;touch-action:manipulation}
+button,a{text-decoration:none;font-size:14px;font-weight:600}
+button{background:none;border:0;padding:0}
+a:hover,.link:hover,summary:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #e68129;outline-offset:4px}
+.skip{position:absolute;top:-80px;left:10px;background:white;color:black;padding:12px;z-index:2}.skip:focus{top:6px}
+.ghost,#listen,.primary{padding:11px 18px;border-radius:7px;border:1px solid #ffffff60;line-height:1.4}
+#listen{background:var(--gold);color:var(--night);border-color:transparent}
+#listen span{margin-right:5px;font-size:11px}
+#listen:hover{background:#ffdb9d}
+.ghost:hover{background:#ffffff20;text-decoration:none}
+#print{padding:6px 14px;font-size:13px}
+.flag,.kicker,.label,small,.divider,.ctop{font:600 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.5px}
+.flag{margin:40px 0 9px;color:var(--gold);letter-spacing:2px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.05em}
+h1{font-size:clamp(54px,5.45vw,86px)}
+h1 em{color:#ffcf8a}
+.welcome{font-size:17px;margin:14px 0 24px;max-width:600px;color:#f1f2f4}
+.tools{gap:12px;padding-bottom:40px;flex-wrap:wrap}
+#transcript{max-width:560px;padding:14px 20px;background:#0a1933ee;margin-bottom:15px}
+.strip{padding:17px 0;gap:24px;flex-wrap:wrap;border-bottom:3px double #9d9d99;font-size:13px}
+.strip a{font-size:13px}
+.strip a:first-of-type{margin-left:auto}
+.label,.kicker,.link{color:var(--rust)}
+i{display:inline-block;width:7px;height:7px;background:var(--rust);border-radius:50%;margin-right:5px}
+article{gap:6%;padding:43px 0 50px;align-items:center}
+.intro{width:41%}
+h2{font-size:clamp(42px,4.2vw,64px);margin:14px 0 18px}
+h2 em{color:var(--rust)}
+p{color:#454c5b;line-height:1.6}
+.calendar{gap:16px;margin:22px 0}
+.calendar div{border-left:2px solid #e7a95c;padding-left:12px}
+.calendar strong{display:block;font:28px var(--serif)}
+.calendar small,section>small{color:var(--muted)}
+.calendar em{font-size:20px}
+.calendar span{font:13px var(--mono);color:var(--rust)}
+.calendar span:before,.calendar span:after{content:'──';color:#ba9877;margin:0 8px}
+.primary{background:var(--ink);color:white;padding:12px 20px}
+.primary:hover{background:#294370}
+.console{background:#11223f;color:#f8f3e9;width:53%;padding:24px 29px;border-radius:16px;box-shadow:0 16px 32px #172c4c1a;min-width:0}
+.ctop,.hash,footer{justify-content:space-between;gap:10px}
+.ctop{color:#b7c4da}.ctop b{color:var(--gold)}
+.tabs{margin:18px 0 22px;padding:4px;background:#09162b;border-radius:8px}
+.tabs button{flex:1;padding:9px 0;border-radius:6px;color:#c2d2e8}
+.tabs button:hover{background:#23385b}
+.tabs [aria-pressed=true],.tabs [aria-pressed=true]:hover{background:#fff3da;color:var(--night)}
+.code{font:14px/1.75 var(--mono);overflow-wrap:anywhere}
+.code div{color:#adbeda}.code span{color:#92ddd7}
+mark{display:block;background:#ffbe5915;color:#ffda94;border-left:2px solid #ffb653;padding:6px 10px;margin:6px 0 20px}
+#result{gap:14%;padding:17px 0;border-block:1px solid #ffffff24}
+#result strong{display:block;font:29px/1.25 var(--serif)}
+#result small{color:#b7c4da;letter-spacing:1px}
+#status{margin-left:auto;padding:4px 11px;border-radius:20px;background:#532f39;color:#ffbbb0;font-size:13px}
+#status.pass{background:#124041;color:#a3f2cc}
+.hash{margin:14px 0;color:#b7c4da;font:12px var(--mono)}
+#identity{font:inherit;text-decoration:underline;overflow-wrap:anywhere;text-align:right}
+details{margin:12px 0}
+.console details{margin:0;color:#ccd8e9}
+summary{font-size:14px;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;font:13px/1.65 var(--mono);background:#10213b;color:#fbecd2;border-radius:8px;padding:14px}
+.divider{display:flex;align-items:center;gap:18px;color:#676453}
+.divider:after{content:'';height:1px;flex:1;background:#a9a798}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:0 6%}
+.columns section{padding:36px 0;border-bottom:1px solid var(--line);min-width:0}
+h3{font-size:34px;margin:10px 0 14px}
+.note{border-left:2px solid #dd9550;background:#f4ecdc;padding:14px;font-size:14px;margin-top:16px}
+#timeline,#stops{margin:16px 0;font-size:14px}
+#timeline div,#stops div{padding:7px 0;border-bottom:1px dotted #c2bfae}
+#trace details{margin-left:12px}
+input{padding:7px 10px;background:transparent;border:1px solid #afad9f;border-radius:5px;margin-bottom:14px;width:min(100%,240px)}
+footer{padding:26px 0 40px;font-size:13px;flex-wrap:wrap}
+section,article{scroll-margin:20px}
+@media(max-width:1000px){.wrap{width:91%}.dawn{width:62%;opacity:.8}header:before{background:linear-gradient(90deg,#0a1933 40%,transparent 92%)}.strip{gap:14px}.welcome{max-width:56%}.console{padding:21px}#result{gap:8%}.calendar{gap:10px}.calendar span:before,.calendar span:after{content:'–';margin:0 2px}}
+@media(max-width:850px){article{display:block}.intro,.console{width:100%}.intro{padding-bottom:25px}.columns{grid-template-columns:1fr}h2 br{display:none}h2 br:after{content:' '}.strip a:first-of-type{margin-left:0}.strip{justify-content:space-between}.dawn{width:72%;height:95%;opacity:.68}.calendar{gap:22px}h1{max-width:520px}}
+@media(max-width:620px){
+.wrap{width:90%}nav{height:54px;gap:10px}.brand{font-size:14px;letter-spacing:2px;gap:5px}.brand svg{width:20px}#date{font-size:11px}#print{font-size:11px;padding:5px 7px}
+.dawn{height:205px;width:100%;top:38px;right:-54px;opacity:.86}header:before{background:linear-gradient(0deg,#0a1933 38%,transparent 58%),linear-gradient(90deg,#0a1933 2%,transparent 95%)}
+.flag{margin-top:25px;font-size:10px;letter-spacing:1px}h1{font-size:clamp(41px,10vw,57px);max-width:64%}.welcome{font-size:15px;max-width:100%;margin:14px 0 18px}.tools{gap:9px;padding-bottom:22px}.tools>*{width:100%;font-size:13px;text-align:center}.tools a{order:-1;background:#fff0d1;color:#0a1933}.tools #listen{background:none;color:#fff0d1;border-color:#ffffff60}.strip{gap:8px;font-size:11px;padding:13px 0}.strip span:nth-child(2){display:none}.strip a{font-size:12px}.strip #duration{margin-left:auto}.strip .label{width:60%;font-size:10px}
+article{padding:26px 0}h2{font-size:40px}.calendar{gap:10px}.console{padding:17px}.code{font-size:12px}#result{gap:6%}#result strong{font-size:23px}#result small{font-size:10px}#status{padding:4px 7px;font-size:11px}.ctop,.hash{font-size:10px}h3{font-size:31px}.columns section{padding:25px 0}footer{font-size:12px}.primary{width:100%}
+}
+@media print{header,.console,.tabs,#result,pre{background:white!important;color:black!important;box-shadow:none}.dawn,.tools,button,.skip,header:before,.primary,input,footer a{display:none}header *,.console *,mark{color:#111!important}article{display:block}.intro,.console{width:100%}.columns{display:block}.columns section,.console{break-inside:avoid}pre{max-height:none;overflow:visible}.wrap{width:98%}h1{font-size:44px}h2{font-size:34px}body{font-size:12px}}
+</style>
+</head>
+<body>
+<a href="#story" class="skip">Skip to lead story</a>
+<header>
+<svg class="dawn" aria-hidden="true" viewBox="0 0 980 370" preserveAspectRatio="xMaxYMax slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a1933"/><stop offset=".35" stop-color="#294467"/><stop offset=".63" stop-color="#cf8269"/><stop offset=".79" stop-color="#ffb760"/><stop offset="1" stop-color="#1e2f4b"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#fffbb3"/><stop offset=".25" stop-color="#ffbb55" stop-opacity=".94"/><stop offset="1" stop-color="#ff9f44" stop-opacity="0"/></radialGradient>
+<linearGradient id="shade"><stop stop-color="#0a1933"/><stop offset=".48" stop-color="#0a1933" stop-opacity="0"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H980V370H0Z"/>
+<ellipse cx="660" cy="268" rx="300" ry="214" fill="url(#halo)"/>
+<g stroke="#ffde98" stroke-width=".9" opacity=".4" fill="none"><circle cx="660" cy="266" r="93"/><circle cx="660" cy="266" r="115" stroke-dasharray="1 6"/><circle cx="660" cy="266" r="142"/></g>
+<circle cx="660" cy="266" r="70" fill="#fff2b5"/>
+<g fill="#fff7df"><circle cx="333" cy="79" r="1.6"/><circle cx="756" cy="96" r="1.5"/><circle cx="569" cy="94" r="1"/><circle cx="639" cy="59" r="1"/><circle cx="874" cy="115" r="1"/><path d="M483 107l1 6 5 1-5 1-1 6-1-6-5-1 5-1Z"/></g>
+<g fill="#ffd798" opacity=".54"><path d="M340 202l88-7 35 2 64 5Z M711 222l116-5 70 5Z M500 244l74-5 90 5Z M805 165l75-5 86 5Z"/></g>
+<path fill="#ad6261" d="M0 261L262 198 339 223 402 207 459 229 481 226 531 245 570 240 636 270 717 251 757 220 774 224 830 188 869 203 980 158V370H0Z"/>
+<path fill="#674966" d="M0 253L288 210 378 253 446 234 529 259 558 257 640 287 684 271 711 275 789 239 832 237 900 198 940 204 980 171V370H0Z"/>
+<path fill="#283659" d="M0 269L260 201 332 226 386 223 426 241 464 244 524 279 561 275 601 290 706 304 773 271 812 266 880 236 902 241 980 191V370H0Z"/>
+<path fill="#111f3d" d="M0 202L140 210 270 257 363 266 450 289 524 284 597 308 661 316 738 311 851 272 923 259 980 236V370H0Z"/>
+<path fill="#0a1933" d="M0 260L282 273 435 305 510 310 591 329 702 336 805 311 890 306 980 266V370H0Z"/>
+<path stroke="#1c2943" stroke-width="2.5" fill="none" d="M785 177q9-2 15 4 2-9 14-11m-73 19q7 0 10 5 3-7 11-8m73-39q8-3 13 2 4-7 12-8"/>
+<path filter="url(#grain)" opacity=".085" d="M0 0H980V370H0Z"/>
+<path fill="url(#shade)" d="M0 0H980V370H0Z"/>
+</svg>
+<div class="wrap sky">
+<nav><b class="brand"><svg width="27" height="18" viewBox="0 0 30 18" aria-hidden="true"><path d="M14 0 0 9l14 9V0Zm15 0L15 9l14 9V0Z" fill="#ffc16d"/></svg> REWIND</b><span id="date"></span><button id="print" class="ghost">Print / PDF</button></nav>
+<div class="flag">Engineering journal &nbsp; / &nbsp; <span id="run"></span></div>
+<h1>The <em>Morning</em> Edition</h1>
+<p class="welcome" id="greeting">Good morning, Parth.</p>
+<div class="tools"><button id="listen"><span aria-hidden="true">▶</span> Listen to my morning briefing</button><button class="ghost" id="pause" hidden>Pause</button><button class="ghost" id="stop" hidden>Stop</button><a class="ghost" href="#coffee">Review my decisions ↓</a></div>
+<p id="transcript" hidden></p>
+</div>
+</header>
+<main class="wrap">
+<div class="strip"><span class="label"><i></i> Controlled fixture</span><span>REWIND / calendar</span><span id="duration"></span><a href="#protected" id="total"></a><a href="#refused">1 rejected</a><a href="#coffee">1 to review ↘</a></div>
+<article id="story">
+<div class="intro">
+<div class="kicker">01 &nbsp; The Time Machine</div>
+<h2 id="headline">Next Monday was <br>called <em>“Today.”</em></h2>
+<p id="lead">A calendar that compares weekdays alone can move an appointment a week closer in a reader’s mind. We froze the clock on June 10 and checked the label for June 17.</p>
+<div class="calendar" aria-label="One week between two Mondays">
+<div><small>Clock · Mon</small><strong>10 <em>Jun</em></strong></div>
+<span>+7 days</span>
+<div><small>Visit · Mon</small><strong>17 <em>Jun</em></strong></div>
+</div>
+<button id="replay" class="primary">↶ &nbsp; Replay the evidence</button>
+</div>
+<section class="console" aria-label="Recorded test results">
+<div class="ctop"><b>Recorded output</b><span id="trial"></span></div>
+<div class="tabs" role="group" aria-label="Select version"><button data-rev="0">Buggy</button><button data-rev="1">Fixed</button><button data-rev="2">Current</button></div>
+<div class="code"><div>const appointment = <span>June 17, 2024</span></div><mark id="assertion"></mark></div>
+<div id="result" aria-live="polite"><div><small>Expected</small><strong>Monday</strong></div><div><small>Observed</small><strong id="actual"></strong></div><b id="status"></b></div>
+<div class="hash"><span>Same test · SHA-256</span><button id="identity"></button></div>
+<details><summary>Inspect source and all three trials</summary><pre id="detail"></pre></details>
+</section>
+</article>
+<div class="divider">The shift in detail</div>
+<div class="columns">
+<section id="night"><div class="kicker">02 &nbsp; Activity</div><h3>While You Were Sleeping</h3><p id="summary"></p><div id="timeline"></div>
+<details><summary>Follow the Omega handoffs</summary><div id="trace"></div></details></section>
+<section id="protected"><div class="kicker">03 &nbsp; Coverage</div><h3>What Is Protected Now</h3><p id="scope"></p><p class="note">SonarQube · No matching analysis<br>External cases and the main gate are separate.</p>
+<details><summary>Read the Tirion test</summary><pre id="test"></pre></details>
+<button id="download" class="link">Download receipt ↓</button></section>
+<section><div class="kicker">04 &nbsp; Field notes</div><h3>What I Learned</h3><p id="lesson"></p><details><summary>Inspect agent notes · unverified</summary><pre id="advice"></pre></details></section>
+<section id="refused"><div class="kicker">05 &nbsp; Editorial checks</div><h3>What I Refused to Do</h3><label>Search rejections <input type="search" id="find" placeholder="Try “two-day”"></label><p id="refusal" aria-live="polite"></p></section>
+<section><div class="kicker">06 &nbsp; Recovery drill</div><h3>The Blackout</h3><p id="recovery"></p><div id="stops"></div></section>
+<section id="coffee"><div class="kicker">07 &nbsp; Human review</div><h3>Your First Coffee</h3><p>Check the assertion against the fixture. Confirm the intended label before adapting it to any calendar library. The patch is local and unmerged.</p>
+<details><summary>Review the proposed patch</summary><pre id="patch"></pre></details>
+<small>Fresh execution · in the repository</small><pre>npm run reproduce -- --case monday</pre><button class="link" id="save">Save patch ↓</button></section>
+</div>
+<footer><b>◀◀ &nbsp; REWIND</b> <span>Offline edition · recorded evidence only</span><a href="#">Back to top ↑</a></footer>
+</main>
+<script type="application/json" id="receipt">{"run":{"id":"sunrise-01","kind":"controlled fixture","started":"2026-12-22T04:17:57.168Z","ended":"2026-12-22T04:18:09.928Z","decision":"verified fixture","patch":"--- /dev/null\n+++ b/test/test_next_monday.js\n@@ -0,0 +1,18 @@\n+import { strictEqual } from 'node:assert'\n+import dateFormat from '../lib/dateformat.js'\n+\n+it('labels the appointment one week from today as Monday', () =\u003e {\n+  const RealDate = Date\n+  try {\n+    globalThis.Date = class extends RealDate {\n+      constructor(...args) {\n+        super(...(args.length ? args : ['2024-06-10T12:00:00Z']))\n+      }\n+      static now() { return RealDate.parse('2024-06-10T12:00:00Z') }\n+    }\n+    const appointment = new Date('2024-06-17T12:00:00Z')\n+    strictEqual(dateFormat(appointment, 'UTC:DDDD'), 'Monday')\n+  } finally {\n+    globalThis.Date = RealDate\n+  }\n+})\n","patchHash":"36205a09969b225fc5a8887a6ac409876882957043e8e9f1ecaa854a136e6315","generation":{"digest":"5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508","test":"import { strictEqual } from 'node:assert'\nimport dateFormat from '../lib/dateformat.js'\n\nit('labels the appointment one week from today as Monday', () =\u003e {\n  const RealDate = Date\n  try {\n    globalThis.Date = class extends RealDate {\n      constructor(...args) {\n        super(...(args.length ? args : ['2024-06-10T12:00:00Z']))\n      }\n      static now() { return RealDate.parse('2024-06-10T12:00:00Z') }\n    }\n    const appointment = new Date('2024-06-17T12:00:00Z')\n    strictEqual(dateFormat(appointment, 'UTC:DDDD'), 'Monday')\n  } finally {\n    globalThis.Date = RealDate\n  }\n})\n","session":"sess_3671f20b632affe1","started":"2026-12-22T04:15:06.953Z","ended":"2026-12-22T04:15:44.859Z","worker":"subagent_95262ec6-0d2b-43a1-9150-d206562d7c5d","events":["agent.task.delegated","subagent.started","subagent.finished","agent.task.completed","agent.commitment.updated"],"taskHash":"aa757413656d33dc4136c279537a75b090c99418460295187830fba45acc6ac9","provider":"interactive Codex"},"coverage":{"decision":"Reject the two-day check. It passes on the buggy version.","adjacent":[true,true,true]},"quality":{"gate":"unavailable","scope":"fixture only","decision":"verified fixture"},"rows":[{"rev":"parent","source":"const weekday=(d) =\u003e ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getUTCDay()];\nfunction dateFormat(d){const now=new Date(); return d.getUTCDay()===now.getUTCDay()?'Today':weekday(d)}\n","sourceHash":"f65187aaec785801474cd1a1811e3b97415a64ef8a516b75d563dfdde2693419","samples":[{"trial":1,"outcome":"[\"Today\",\"Monday\"]","observed":"Today","digest":"5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508","ms":5},{"trial":2,"outcome":"[\"Today\",\"Monday\"]","observed":"Today","digest":"5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508","ms":1},{"trial":3,"outcome":"[\"Today\",\"Monday\"]","observed":"Today","digest":"5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508","ms":1}]},{"rev":"fixed","source":"const weekday=(d) =\u003e ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getUTCDay()];\nfunction dateFormat(d){const now=new Date(); return d.toISOString().slice(0,10)===now.toISOString().slice(0,10)?'Today':weekday(d)}\n","sourceHash":"d564f4a3ac76a17578127cad855c4dc4454d539dd7e10c23bf2d81e5a69e1bf8","samples":[{"trial":1,"outcome":"pass","observed":"Monday","digest":"5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508","ms":1},{"trial":2,"outcome":"pass","observed":"Monday","digest":"5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508","ms":1},{"trial":3,"outcome":"pass","observed":"Monday","digest":"5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508","ms":3}]},{"rev":"current","source":"const weekday=(d) =\u003e ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getUTCDay()];\nfunction dateFormat(d){return d.toDateString()===new Date().toDateString()?'Today':weekday(d)}\n","sourceHash":"6b19d75e394bf499dda8693d1c9b819b6d113e9dca8f6a3bcfb4f4e9e3eadc2f","samples":[{"trial":1,"outcome":"pass","observed":"Monday","digest":"5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508","ms":1},{"trial":2,"outcome":"pass","observed":"Monday","digest":"5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508","ms":1},{"trial":3,"outcome":"pass","observed":"Monday","digest":"5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508","ms":1}]}],"events":[{"utc":"2026-12-22T04:17:57.301Z","event":"started","id":"sunrise-01","caseId":"fixture-monday","step":"historian","agent":"historian","task":"513db4ef74877aa0df36f5f51326916bd6c8e2d55d2eab41e339b2b21835c7f9","attempt":"25cda95b-9263-4483-bb3b-1fc4f07eb87d","input":"379f0f5a699500dac7d5e7d7f40f7a10acee40a789583c889ad814a2ad171bee","next":"coverage"},{"utc":"2026-12-22T04:17:57.306Z","event":"completed","id":"sunrise-01","caseId":"fixture-monday","step":"historian","agent":"historian","task":"513db4ef74877aa0df36f5f51326916bd6c8e2d55d2eab41e339b2b21835c7f9","attempt":"25cda95b-9263-4483-bb3b-1fc4f07eb87d","input":"379f0f5a699500dac7d5e7d7f40f7a10acee40a789583c889ad814a2ad171bee","next":"coverage","digest":"0a3ac374fb88be00805eb99a796c82a6f5d84c28d3f107693cf751df35c73c3b","decision":"Same weekday, different date"},{"utc":"2026-12-22T04:17:57.324Z","event":"started","id":"sunrise-01","caseId":"fixture-monday","step":"coverage","agent":"coverage","task":"85f09c016acc715fd0c3fda1367d1bf5d630ea8966119cba7108eff6bc089a66","attempt":"9db75a1a-f02d-406e-b591-4a3ddf21526d","input":"historian","next":"engineer"},{"utc":"2026-12-22T04:17:57.365Z","event":"completed","id":"sunrise-01","caseId":"fixture-monday","step":"coverage","agent":"coverage","task":"85f09c016acc715fd0c3fda1367d1bf5d630ea8966119cba7108eff6bc089a66","attempt":"9db75a1a-f02d-406e-b591-4a3ddf21526d","input":"historian","next":"engineer","digest":"392472999387a7e9a9671568404ba33133107ebb36f9e46e4a05e7f7e2631faa","decision":"Reject the two-day check. It passes on the buggy version."},{"utc":"2026-12-22T04:17:57.385Z","event":"started","id":"sunrise-01","caseId":"fixture-monday","step":"engineer","agent":"engineer","task":"5079f5dd52c11ca24955abc5a7a6a2d8e3a738a2889c80748757de13f6a01341","attempt":"d1e7b5ab-01fb-45e4-b368-2c436a15caef","input":"coverage","next":"parent"},{"utc":"2026-12-22T04:17:57.389Z","event":"completed","id":"sunrise-01","caseId":"fixture-monday","step":"engineer","agent":"engineer","task":"5079f5dd52c11ca24955abc5a7a6a2d8e3a738a2889c80748757de13f6a01341","attempt":"d1e7b5ab-01fb-45e4-b368-2c436a15caef","input":"coverage","next":"parent","digest":"0d67900e734f6a083fdab6e421642bf8977315749d29602f4137e8326e8132ea","decision":"Reuse the recorded Tirion test"},{"utc":"2026-12-22T04:17:57.407Z","event":"started","id":"sunrise-01","caseId":"fixture-monday","step":"parent","agent":"verifier","task":"f5931a639ab521b44cef9432e96539b92e78b3569460465164cfd0610761e106","attempt":"bfc78066-d85a-443b-981e-2a3f82c69b6a","input":"engineer","next":"fixed"},{"utc":"2026-12-22T04:17:57.428Z","event":"completed","id":"sunrise-01","caseId":"fixture-monday","step":"parent","agent":"verifier","task":"f5931a639ab521b44cef9432e96539b92e78b3569460465164cfd0610761e106","attempt":"bfc78066-d85a-443b-981e-2a3f82c69b6a","input":"engineer","next":"fixed","digest":"195c96675e84f1f2d3f00b890043f65cc9e2eab4912961a2afbb3d28a565681f","decision":"[\"Today\",\"Monday\"], [\"Today\",\"Monday\"], [\"Today\",\"Monday\"]"},{"utc":"2026-12-22T04:17:57.448Z","event":"started","id":"sunrise-01","caseId":"fixture-monday","step":"fixed","agent":"verifier","task":"60da44e955cc9b0aad482d4a253f8e09f9c64e6d83257c4829f72a8f96e03c6f","attempt":"effce3c8-aa45-4291-b9d5-3e3346ccfeb0","input":"parent","next":"current"},{"utc":"2026-12-22T04:17:57.467Z","event":"completed","id":"sunrise-01","caseId":"fixture-monday","step":"fixed","agent":"verifier","task":"60da44e955cc9b0aad482d4a253f8e09f9c64e6d83257c4829f72a8f96e03c6f","attempt":"effce3c8-aa45-4291-b9d5-3e3346ccfeb0","input":"parent","next":"current","digest":"b22aef8ad2cdc3063a99d92cf75a760c466d889bbb5e249b94906a6fbc5e79c0","decision":"pass, pass, pass"},{"utc":"2026-12-22T04:17:57.485Z","event":"started","id":"sunrise-01","caseId":"fixture-monday","step":"current","agent":"verifier","task":"3fd0b0a9cdac82e4d4a50a4b51c0207f2afa44559811c4997ac28895cd72ef7b","attempt":"021c583c-9de0-4c49-a68d-edf8f12aa7c1","input":"fixed","next":"quality"},{"utc":"2026-12-22T04:17:57.501Z","event":"completed","id":"sunrise-01","caseId":"fixture-monday","step":"current","agent":"verifier","task":"3fd0b0a9cdac82e4d4a50a4b51c0207f2afa44559811c4997ac28895cd72ef7b","attempt":"021c583c-9de0-4c49-a68d-edf8f12aa7c1","input":"fixed","next":"quality","digest":"c20be3109d7706fac89bb1bd0fff0ea03a83983a9554bb0fe8370ad5defcbf0a","decision":"pass, pass, pass"},{"utc":"2026-12-22T04:17:57.517Z","event":"started","id":"sunrise-01","caseId":"fixture-monday","step":"quality","agent":"quality","task":"3e8859033a2771205007f43ebb6a6632c489d8fd2986d0fb93e9e7f39b4eac65","attempt":"d1422343-10e4-40e8-a517-83635cd93fb8","input":"current","next":"reporter"},{"utc":"2026-12-22T04:17:57.522Z","event":"completed","id":"sunrise-01","caseId":"fixture-monday","step":"quality","agent":"quality","task":"3e8859033a2771205007f43ebb6a6632c489d8fd2986d0fb93e9e7f39b4eac65","attempt":"d1422343-10e4-40e8-a517-83635cd93fb8","input":"current","next":"reporter","digest":"b16c3fa22c5fb2c189b67f0b35733184b84390eba6815350f1d98dc44a17d76c","decision":"verified fixture"},{"utc":"2026-12-22T04:17:57.538Z","event":"started","id":"sunrise-01","caseId":"fixture-monday","step":"reporter","agent":"reporter","task":"31f2d15d5e66bae7d8cdc21ea26ef1f2bf2b5b319ec625b0cb3793a40d0156fc","attempt":"48f04c70-0761-4d9a-91e5-f826987defb8","input":"quality","next":"human"},{"utc":"2026-12-22T04:17:57.543Z","event":"completed","id":"sunrise-01","caseId":"fixture-monday","step":"reporter","agent":"reporter","task":"31f2d15d5e66bae7d8cdc21ea26ef1f2bf2b5b319ec625b0cb3793a40d0156fc","attempt":"48f04c70-0761-4d9a-91e5-f826987defb8","input":"quality","next":"human","digest":"994133d2c1b29887dc237e74e1fb72f6fc51e5bdddab75ade9b65dbb964454f7","decision":"verified fixture"}],"notes":["The blind spot is that the parent version incorrectly assumes today is Monday, while the other versions correctly calculate +2 days as Tuesday and +7 days as Wednesday.","Parth should review the logic behind the date calculations and ensure proper handling of the date offsets."],"key":"379f0f5a699500dac7d5e7d7f40f7a10acee40a789583c889ad814a2ad171bee","node":"v26.13.0","omega":"1.4.2","revision":"54fe4d41e256318ce3fdb42905c5154c5325fb69","live":true,"completed":["input","historian","coverage","engineer","parent","fixed","current","quality","reporter","analysis","editorial","out"]},"drill":{"id":"drill-1797913145322","kind":"controlled fault drill","baseline":"drill-1797913145322-clean","shots":[{"point":"before-engineer","pid":12804,"killedAt":"2026-12-22T04:19:17.393Z","launchMs":5613,"completed":["input","historian","coverage"],"next":["engineer"]},{"point":"after-engineer","pid":16968,"killedAt":"2026-12-22T04:19:22.972Z","launchMs":5576,"completed":["input","historian","coverage"],"next":["engineer"]},{"point":"parent-1","pid":1380,"killedAt":"2026-12-22T04:19:28.151Z","launchMs":5179,"completed":["input","historian","coverage","engineer"],"next":["parent"]}],"recoveryMs":5410,"savedTrial":"2a527428e01f0c1772bdd9e8de1f7e48f91ec29ab790627d231b1277cc633f63","completed":["a9b2cd3faffa7bcd2a8bb2e4293a4a33463c3d42c6e32a602ac014c27bfd50b2","7e688a727553402a6e14fce31395a7ab8464df7271e7f9797c5eda770b7d8f71","d700436123adbea44599bc22def1b1fa729cac0f0ecccb0ad4659f7aabec3d45","2c09cae0285e3e5ce3cc7afff01a4deba9d7dd5a8c56d998c26f02729fda11bc","b8f212c51d25f6dad8fa0e18b1d7e72a980c2851de5f624b612d456c73e597f8","718c1f274d15daa8bdfa70f356b63facee26b73635976196b1a4345ac63ec02a","f7c607cdf891a9e08f049387a63c5c6e092c3291e0f3d89f5a73f98a269d24e8","e6d52d667456f71bacf1ccc122a16696037d9616b205e00c3d3ee2f117b519eb"],"patchHash":"36205a09969b225fc5a8887a6ac409876882957043e8e9f1ecaa854a136e6315","decision":"verified fixture","ended":"2026-12-22T04:19:33.565Z"}}</script>
+<script>'use strict'
+const byId=id=>document.getElementById(id)
+const put=(id,s)=>{byId(id).textContent=s}
+const {run,drill}=JSON.parse(byId('receipt').textContent)
+const ok=run.decision==='verified fixture'
+const date=new Date(run.started)
+const ist={timeZone:'Asia/Kolkata'}
+const clock=t=>new Date(t).toLocaleTimeString('en-GB',ist)
+const duration=((Date.parse(run.ended)-date.getTime())/1000).toFixed(2)+' s'
+put('run',run.id)
+put('date',date.toLocaleDateString('en-GB',{...ist,day:'numeric',month:'short',year:'numeric'}))
+put('duration',duration+' · recorded')
+put('total',ok?'1 fixture verified':'0 verified')
+const greeting='Good morning, Parth. '+(ok?'One test caught a seven-day mix-up.':'This run needs a closer look.')
+put('greeting',greeting)
+if(!ok){
+  put('headline','The calendar needs a second look.')
+  put('lead','The three versions did not establish stable protection. Review the observations before accepting any change.')
+}
+const tabs=[...document.querySelectorAll('[data-rev]')]
+const digest=run.generation.digest
+put('identity',digest.slice(0,14)+'…')
+byId('identity').onclick=()=>put('identity',byId('identity').textContent===digest?digest.slice(0,14)+'…':digest)
+put('assertion',run.generation.test.split('\n').find(line=>line.trim().startsWith('strictEqual(')).trim())
+function select(index){
+  tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===index)))
+  const r=run.rows[index]
+  const s=r.samples[0]
+  const stable=r.samples.every(x=>x.observed===s.observed&&x.outcome===s.outcome)
+  put('actual',stable?s.observed:'Varies')
+  put('status',stable?s.outcome==='pass'?'Pass':'Fail':'Flaky')
+  byId('status').className=stable&&s.outcome==='pass'?'pass':''
+  put('trial',stable?'3 / 3 identical':'Mixed trials')
+  put('detail',r.source+'\nSHA-256 '+r.sourceHash+'\n\n'+r.samples.map(t=>'Trial '+t.trial+' · '+t.observed+' · '+t.ms+' ms · '+t.outcome).join('\n'))
+}
+let timer
+function end(){clearInterval(timer);timer=undefined;put('replay','↶  Replay the evidence')}
+tabs.forEach((t,i)=>{
+  t.onclick=()=>{end();select(i)}
+  t.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+    e.preventDefault()
+    const next=tabs[(i+(e.key==='ArrowRight'?1:2))%3]
+    next.focus();next.click()
+  }
+})
+select(0)
+byId('replay').onclick=()=>{
+  if(timer){end();return}
+  document.querySelector('.console').scrollIntoView({block:'nearest'})
+  select(0)
+  let n=0
+  put('replay','Ⅱ  Stop replay')
+  timer=setInterval(()=>{select(++n);if(n===2)end()},1600)
+}
+const complete=run.events.filter(e=>e.event==='completed')
+put('summary','From '+clock(run.started)+' to '+clock(run.ended)+' IST, Omega recorded '+complete.length+' completed steps. Nine assertion trials ran across three controlled versions. This short run has no overnight claim.')
+const line=(target,text)=>{const el=document.createElement('div');el.textContent=text;byId(target).append(el)}
+for(const e of complete){
+  if(['historian','engineer','quality','reporter'].includes(e.step))line('timeline',clock(e.utc)+'  ·  '+e.step+'  /  '+e.decision)
+  const el=document.createElement('details')
+  const title=document.createElement('summary')
+  title.textContent=e.step+' → '+e.next
+  const body=document.createElement('pre')
+  body.textContent=JSON.stringify(e,null,2)
+  el.append(title,body);byId('trace').append(el)
+}
+put('scope',ok?'The controlled test caught the wrong label three times and passed all six checks on fixed and current. No production repository gained a test.':'No stable result. The proposed test needs investigation.')
+put('test','Tirion · '+run.generation.session+'\nProvider · '+run.generation.provider+'\nWorker · '+run.generation.worker+'\n\n'+run.generation.test)
+put('patch',run.patch)
+const wrong=run.notes.some(note=>/Wednesday|Tuesday/i.test(note))
+put('lesson',wrong?'The analyst proposed Wednesday for June 17. We rejected that explanation. The recorded appointment is a Monday, seven days after the clock date.':'Matching weekdays can be seven days apart. Reuse the recorded test only while the test digest and fixture inputs match.')
+put('advice',run.notes.length?run.notes.join('\n\n'):'No model notes. This was a deterministic replay.')
+const rejection=run.coverage.decision+' Three passes, no evidence that this check can distinguish the bug.'
+function search(){put('refusal',rejection.toLowerCase().includes(byId('find').value.trim().toLowerCase())?rejection:'No matching rejections.')}
+byId('find').oninput=search
+search()
+put('recovery',drill?'Separate drill · '+drill.shots.length+' forced stops. The last restart took '+(drill.recoveryMs/1000).toFixed(2)+' seconds. All '+drill.completed.length+' completed steps were unique. The patch matched the clean run.':'No recovery drill attached to this edition.')
+if(drill)for(const s of drill.shots)line('stops',clock(s.killedAt)+' IST  ·  '+s.point+'  →  '+s.next.join(', '))
+function download(name,data,type){
+  const url=URL.createObjectURL(new Blob([data],{type}))
+  const a=document.createElement('a')
+  a.href=url;a.download=name;a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+byId('download').onclick=()=>download(run.id+'.json',JSON.stringify(run,null,2),'application/json')
+byId('save').onclick=()=>download('monday.patch',run.patch,'text/plain')
+byId('print').onclick=()=>window.print()
+const briefing=greeting+' '+byId('scope').textContent+' '+byId('refusal').textContent+' Please review the assertion over coffee.'
+put('transcript',briefing)
+const audio=window.speechSynthesis
+function reset(){byId('pause').hidden=true;byId('stop').hidden=true;put('pause','Pause')}
+byId('listen').onclick=()=>{
+  byId('transcript').hidden=false
+  if(!audio||!window.SpeechSynthesisUtterance)return
+  audio.cancel()
+  const u=new SpeechSynthesisUtterance(briefing)
+  u.onend=reset;u.onerror=reset
+  byId('pause').hidden=false;byId('stop').hidden=false
+  audio.speak(u)
+}
+byId('pause').onclick=()=>{if(audio.paused){audio.resume();put('pause','Pause')}else{audio.pause();put('pause','Resume')}}
+byId('stop').onclick=()=>{audio.cancel();reset();byId('transcript').hidden=true}
+</script>
+</body>
+</html>

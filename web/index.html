@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>The Morning Edition · REWIND</title>
+<style>/*sheet*/</style>
+</head>
+<body>
+<a href="#story" class="skip">Skip to lead story</a>
+<header>
+<svg class="dawn" aria-hidden="true" viewBox="0 0 980 370" preserveAspectRatio="xMaxYMax slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a1933"/><stop offset=".35" stop-color="#294467"/><stop offset=".63" stop-color="#cf8269"/><stop offset=".79" stop-color="#ffb760"/><stop offset="1" stop-color="#1e2f4b"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#fffbb3"/><stop offset=".25" stop-color="#ffbb55" stop-opacity=".94"/><stop offset="1" stop-color="#ff9f44" stop-opacity="0"/></radialGradient>
+<linearGradient id="shade"><stop stop-color="#0a1933"/><stop offset=".48" stop-color="#0a1933" stop-opacity="0"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H980V370H0Z"/>
+<ellipse cx="660" cy="268" rx="300" ry="214" fill="url(#halo)"/>
+<g stroke="#ffde98" stroke-width=".9" opacity=".4" fill="none"><circle cx="660" cy="266" r="93"/><circle cx="660" cy="266" r="115" stroke-dasharray="1 6"/><circle cx="660" cy="266" r="142"/></g>
+<circle cx="660" cy="266" r="70" fill="#fff2b5"/>
+<g fill="#fff7df"><circle cx="333" cy="79" r="1.6"/><circle cx="756" cy="96" r="1.5"/><circle cx="569" cy="94" r="1"/><circle cx="639" cy="59" r="1"/><circle cx="874" cy="115" r="1"/><path d="M483 107l1 6 5 1-5 1-1 6-1-6-5-1 5-1Z"/></g>
+<g fill="#ffd798" opacity=".54"><path d="M340 202l88-7 35 2 64 5Z M711 222l116-5 70 5Z M500 244l74-5 90 5Z M805 165l75-5 86 5Z"/></g>
+<path fill="#ad6261" d="M0 261L262 198 339 223 402 207 459 229 481 226 531 245 570 240 636 270 717 251 757 220 774 224 830 188 869 203 980 158V370H0Z"/>
+<path fill="#674966" d="M0 253L288 210 378 253 446 234 529 259 558 257 640 287 684 271 711 275 789 239 832 237 900 198 940 204 980 171V370H0Z"/>
+<path fill="#283659" d="M0 269L260 201 332 226 386 223 426 241 464 244 524 279 561 275 601 290 706 304 773 271 812 266 880 236 902 241 980 191V370H0Z"/>
+<path fill="#111f3d" d="M0 202L140 210 270 257 363 266 450 289 524 284 597 308 661 316 738 311 851 272 923 259 980 236V370H0Z"/>
+<path fill="#0a1933" d="M0 260L282 273 435 305 510 310 591 329 702 336 805 311 890 306 980 266V370H0Z"/>
+<path stroke="#1c2943" stroke-width="2.5" fill="none" d="M785 177q9-2 15 4 2-9 14-11m-73 19q7 0 10 5 3-7 11-8m73-39q8-3 13 2 4-7 12-8"/>
+<path filter="url(#grain)" opacity=".085" d="M0 0H980V370H0Z"/>
+<path fill="url(#shade)" d="M0 0H980V370H0Z"/>
+</svg>
+<div class="wrap sky">
+<nav><b class="brand"><svg width="27" height="18" viewBox="0 0 30 18" aria-hidden="true"><path d="M14 0 0 9l14 9V0Zm15 0L15 9l14 9V0Z" fill="#ffc16d"/></svg> REWIND</b><span id="date"></span><button id="print" class="ghost">Print / PDF</button></nav>
+<div class="flag">Engineering journal &nbsp; / &nbsp; <span id="run"></span></div>
+<h1>The <em>Morning</em> Edition</h1>
+<p class="welcome" id="greeting">Good morning, Parth.</p>
+<div class="tools"><button id="listen"><span aria-hidden="true">▶</span> Listen to my morning briefing</button><button class="ghost" id="pause" hidden>Pause</button><button class="ghost" id="stop" hidden>Stop</button><a class="ghost" href="#coffee">Review my decisions ↓</a></div>
+<p id="transcript" hidden></p>
+</div>
+</header>
+<main class="wrap">
+<div class="strip"><span class="label"><i></i> Controlled fixture</span><span>REWIND / calendar</span><span id="duration"></span><a href="#protected" id="total"></a><a href="#refused">1 rejected</a><a href="#coffee">1 to review ↘</a></div>
+<article id="story">
+<div class="intro">
+<div class="kicker">01 &nbsp; The Time Machine</div>
+<h2 id="headline">Next Monday was <br>called <em>“Today.”</em></h2>
+<p id="lead">A calendar that compares weekdays alone can move an appointment a week closer in a reader’s mind. We froze the clock on June 10 and checked the label for June 17.</p>
+<div class="calendar" aria-label="One week between two Mondays">
+<div><small>Clock · Mon</small><strong>10 <em>Jun</em></strong></div>
+<span>+7 days</span>
+<div><small>Visit · Mon</small><strong>17 <em>Jun</em></strong></div>
+</div>
+<button id="replay" class="primary">↶ &nbsp; Replay the evidence</button>
+</div>
+<section class="console" aria-label="Recorded test results">
+<div class="ctop"><b>Recorded output</b><span id="trial"></span></div>
+<div class="tabs" role="group" aria-label="Select version"><button data-rev="0">Buggy</button><button data-rev="1">Fixed</button><button data-rev="2">Current</button></div>
+<div class="code"><div>const appointment = <span>June 17, 2024</span></div><mark id="assertion"></mark></div>
+<div id="result" aria-live="polite"><div><small>Expected</small><strong>Monday</strong></div><div><small>Observed</small><strong id="actual"></strong></div><b id="status"></b></div>
+<div class="hash"><span>Same test · SHA-256</span><button id="identity"></button></div>
+<details><summary>Inspect source and all three trials</summary><pre id="detail"></pre></details>
+</section>
+</article>
+<div class="divider">The shift in detail</div>
+<div class="columns">
+<section id="night"><div class="kicker">02 &nbsp; Activity</div><h3>While You Were Sleeping</h3><p id="summary"></p><div id="timeline"></div>
+<details><summary>Follow the Omega handoffs</summary><div id="trace"></div></details></section>
+<section id="protected"><div class="kicker">03 &nbsp; Coverage</div><h3>What Is Protected Now</h3><p id="scope"></p><p class="note">SonarQube · No matching analysis<br>External cases and the main gate are separate.</p>
+<details><summary>Read the Tirion test</summary><pre id="test"></pre></details>
+<button id="download" class="link">Download receipt ↓</button></section>
+<section><div class="kicker">04 &nbsp; Field notes</div><h3>What I Learned</h3><p id="lesson"></p><details><summary>Inspect agent notes · unverified</summary><pre id="advice"></pre></details></section>
+<section id="refused"><div class="kicker">05 &nbsp; Editorial checks</div><h3>What I Refused to Do</h3><label>Search rejections <input type="search" id="find" placeholder="Try “two-day”"></label><p id="refusal" aria-live="polite"></p></section>
+<section><div class="kicker">06 &nbsp; Recovery drill</div><h3>The Blackout</h3><p id="recovery"></p><div id="stops"></div></section>
+<section id="coffee"><div class="kicker">07 &nbsp; Human review</div><h3>Your First Coffee</h3><p>Check the assertion against the fixture. Confirm the intended label before adapting it to any calendar library. The patch is local and unmerged.</p>
+<details><summary>Review the proposed patch</summary><pre id="patch"></pre></details>
+<small>Fresh execution · in the repository</small><pre>npm run reproduce -- --case monday</pre><button class="link" id="save">Save patch ↓</button></section>
+</div>
+<footer><b>◀◀ &nbsp; REWIND</b> <span>Offline edition · recorded evidence only</span><a href="#">Back to top ↑</a></footer>
+</main>
+<script type="application/json" id="receipt">/*payload*/</script>
+<script>/*actions*/</script>
+</body>
+</html>
