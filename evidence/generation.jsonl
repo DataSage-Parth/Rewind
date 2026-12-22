@@ -1,0 +1,2 @@
+{"id":"fixture-01","caseId":"fixture-monday","agent":"Coverage analyst","event":"control","results":[true,true,true],"next":"engineer","utc":"2026-12-22T04:15:06.823Z"}
+{"id":"fixture-01","agent":"Test engineer","caseId":"fixture-monday","event":"generated","session":"sess_3671f20b632affe1","digest":"5fea8befab670f8fa668dcc53d0bda31bccb8332c99706b25201b5491e8d1508","next":"verify","utc":"2026-12-22T04:15:44.862Z"}

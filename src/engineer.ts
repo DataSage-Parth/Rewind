@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { checkTest,hash,plain,git } from './lab.ts'
 import { directory,now,save,read } from './store.ts'
 
-const task='Create only test_next_monday.js via apply_patch. Write a single Mocha it test in ESM importing strictEqual from node:assert and dateFormat from ../lib/dateformat.js. Freeze Date using a subclass with constructor(...args), restore in finally. Clock 2024-06-10T12:00:00Z. Format 2024-06-17T12:00:00Z with UTC:DDDD. Expect Monday. No shell or other tools. Tell me when written.'
+const task='This is the REWIND controlled calendar fixture, not an external repository. Create only test_next_monday.js via apply_patch. Write a single Mocha it test in ESM importing strictEqual from node:assert and dateFormat from ../lib/dateformat.js. Freeze Date using a subclass with constructor(...args), restore in finally. Clock 2024-06-10T12:00:00Z. Format 2024-06-17T12:00:00Z with UTC:DDDD. Expect Monday. No shell or other tools. Tell me when written.'
 export const filename='test_next_monday.js'
 export type Generation={test:string,digest:string,session:string,started:string,ended:string,worker:string,events:string[],taskHash:string,provider:string}
 

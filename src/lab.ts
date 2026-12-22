@@ -25,7 +25,7 @@ export function git(folder:string, ...args:string[]) {
 
 export function plain(file:string) {
   const stat=lstatSync(file)
-  if(!stat.isFile() || stat.size>64000) throw Error('Refused file')
+  if(!stat.isFile() || stat.size>262144) throw Error('Refused file')
   return readFileSync(file,'utf8')
 }
 
